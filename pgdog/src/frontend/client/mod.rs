@@ -213,10 +213,10 @@ impl Client {
                 stream.send_flush(&challenge).await?;
 
                 let scram = Server::new(passwords);
-                match scram.handle(stream).await {
-                    Ok(true) => AuthResult::Ok,
-                    Err(err) if err.disconnect() => return Err(err),
-                    _ => AuthResult::NoPasswordMatch,
+                if scram.handle(stream).await? {
+                    AuthResult::Ok
+                } else {
+                    AuthResult::NoPasswordMatch
                 }
             }
 

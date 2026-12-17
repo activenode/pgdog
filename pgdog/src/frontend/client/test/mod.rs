@@ -31,6 +31,7 @@ use crate::{
 use super::Stream;
 
 pub(crate) mod auth;
+pub(crate) mod auth_logging;
 pub(crate) mod target_session_attrs;
 pub(crate) mod test_client;
 pub(crate) use test_client::{SpawnedClient, TestClient};

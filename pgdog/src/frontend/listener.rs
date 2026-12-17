@@ -93,7 +93,7 @@ impl Listener {
                        match Self::handle_client(stream, addr).await {
                            Ok(_) => (),
                            Err(err) => if !err.disconnect() {
-                               error!("client crashed: {:?}", err);
+                               error!("client crashed: {:?} [{}]", err, addr);
                            }
                        };
                    };

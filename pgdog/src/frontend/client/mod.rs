@@ -376,8 +376,8 @@ impl Client {
         if !auth_result.is_ok() {
             if log_connections {
                 warn!(
-                    r#"user "{}" and database "{}" auth error: {}"#,
-                    user, database, auth_result
+                    r#"user "{}" and database "{}" auth error: {} [{}]"#,
+                    user, database, auth_result, addr
                 );
             }
             stream.fatal(ErrorResponse::auth(user, &database)).await?;

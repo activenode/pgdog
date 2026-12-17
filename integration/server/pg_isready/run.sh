@@ -28,7 +28,7 @@ fi
 # Drain the login tasks before checking for warnings from the probes.
 kill -TERM "${pid}"
 wait "${pid}"
-grep -Fq 'user "pgdog_migrator" and database "pgdog" auth error: wrong password' "${log}"
+grep -Eq 'user "pgdog_migrator" and database "pgdog" auth error: wrong password \[127\.0\.0\.1:[0-9]+\]' "${log}"
 if grep -E 'user "(pgdog|pgdog_missing)" and database "pgdog" auth error:|client crashed:' "${log}"; then
     echo "pg_isready caused a login error"
     exit 1
